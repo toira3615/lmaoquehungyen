@@ -12,51 +12,93 @@
             box-sizing: border-box;
         }
         body {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #f6d365 100%);
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 35%, #a18cd1 70%, #fbc2eb 100%);
             min-height: 100vh;
             font-family: 'Quicksand', sans-serif;
             overflow-x: hidden;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             padding: 20px;
-            color: #4a4a4a;
+            color: #2d2d2d;
+            position: relative;
         }
+
+        /* Các khối màu lỏng (Liquid Orbs) chuyển động dưới nền để làm nổi bật kính mờ */
+        .liquid-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(45px);
+            z-index: 0;
+            pointer-events: none;
+            animation: floatOrb 10s infinite alternate ease-in-out;
+        }
+        .orb-1 {
+            width: 300px; height: 300px;
+            background: rgba(255, 224, 102, 0.65);
+            top: -50px; left: -60px;
+        }
+        .orb-2 {
+            width: 350px; height: 350px;
+            background: rgba(255, 71, 126, 0.55);
+            bottom: -80px; right: -60px;
+            animation-delay: -4s;
+        }
+        .orb-3 {
+            width: 240px; height: 240px;
+            background: rgba(114, 239, 221, 0.55);
+            top: 45%; left: 60%;
+            animation-delay: -7s;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, -40px) scale(1.12); }
+        }
+
+        /* Khung Liquid Glass UI chính */
         .container {
-            max-width: 600px;
+            max-width: 580px;
             width: 100%;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(10px);
-            border-radius: 25px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border-radius: 32px;
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.14),
+                inset 0 2px 4px rgba(255, 255, 255, 0.85),
+                inset 0 -3px 8px rgba(255, 255, 255, 0.25);
+            padding: 32px 22px;
             text-align: center;
             position: relative;
             z-index: 10;
-            margin-top: 20px;
         }
+
         h1 {
             font-family: 'Dancing Script', cursive;
-            font-size: 2.8rem;
-            color: #ff477e;
-            margin-bottom: 5px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 4px;
+            text-shadow: 0 4px 15px rgba(255, 42, 109, 0.45);
         }
         .subtitle {
-            font-size: 1.1rem;
-            color: #6c757d;
-            margin-bottom: 20px;
-            font-weight: 600;
+            font-size: 1.12rem;
+            color: #fff;
+            margin-bottom: 22px;
+            font-weight: 700;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
         }
-        /* Avatar tròn chính */
+
+        /* Avatar tròn chính với viền kính */
         .avatar-box {
-            width: 180px;
-            height: 180px;
-            margin: 0 auto 20px auto;
+            width: 175px;
+            height: 175px;
+            margin: 0 auto 22px auto;
             border-radius: 50%;
-            padding: 5px;
-            background: linear-gradient(45deg, #ff477e, #ffb703);
-            box-shadow: 0 8px 20px rgba(255, 71, 126, 0.3);
+            padding: 6px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255, 117, 140, 0.6));
+            box-shadow: 0 10px 25px rgba(255, 71, 126, 0.35);
             animation: pulse-glow 3s infinite;
         }
         .avatar-box img {
@@ -66,32 +108,36 @@
             border-radius: 50%;
         }
         @keyframes pulse-glow {
-            0% { transform: scale(1); box-shadow: 0 0 15px rgba(255,71,126,0.4); }
-            50% { transform: scale(1.03); box-shadow: 0 0 25px rgba(255,71,126,0.7); }
-            100% { transform: scale(1); box-shadow: 0 0 15px rgba(255,71,126,0.4); }
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
         }
+
         /* Phần Ngày ấy & Bây giờ */
         .memories-section {
-            margin: 25px 0;
+            margin: 22px 0;
         }
         .memories-title {
-            font-size: 1.2rem;
-            color: #ff477e;
+            font-size: 1.15rem;
+            color: #fff;
             font-weight: 700;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
         }
         .polaroid-grid {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 18px;
             flex-wrap: wrap;
         }
         .polaroid {
-            background: white;
-            padding: 10px 10px 25px 10px;
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            width: 140px;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 10px 10px 20px 10px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            width: 142px;
             transform: rotate(-3deg);
             transition: transform 0.3s ease;
         }
@@ -99,86 +145,156 @@
             transform: rotate(3deg);
         }
         .polaroid:hover {
-            transform: scale(1.05) rotate(0deg);
+            transform: scale(1.06) rotate(0deg);
         }
         .polaroid img {
             width: 120px;
             height: 120px;
             object-fit: cover;
-            border-radius: 4px;
+            border-radius: 10px;
         }
         .polaroid p {
             font-family: 'Dancing Script', cursive;
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             margin-top: 8px;
             color: #333;
+            font-weight: 700;
         }
-        /* Lời chúc */
+
+        /* Lời chúc dạng kính trong */
         .wish-box {
-            background: #fff0f3;
-            border-left: 4px solid #ff477e;
-            padding: 15px;
-            border-radius: 0 12px 12px 0;
+            background: rgba(255, 255, 255, 0.38);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-left: 5px solid #ff477e;
+            padding: 16px;
+            border-radius: 16px;
             margin: 20px 0;
             text-align: left;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             line-height: 1.6;
-            color: #555;
+            color: #2b2b2b;
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.7);
         }
-        /* Nút mở quà & Âm nhạc */
+
+        /* Gợi ý click */
+        .tap-hint {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 14px;
+            font-weight: 600;
+        }
+
+        /* Nút bấm Liquid Glass */
         .btn-group {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             justify-content: center;
-            margin-top: 20px;
+            margin-top: 18px;
+            flex-wrap: wrap;
         }
         .action-btn {
-            background: linear-gradient(135deg, #ff477e, #ff70a6);
+            background: linear-gradient(135deg, rgba(255, 71, 126, 0.85), rgba(255, 112, 166, 0.85));
+            backdrop-filter: blur(10px);
             color: white;
-            border: none;
-            padding: 12px 25px;
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            padding: 12px 24px;
             border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
             font-size: 1rem;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
-            transition: all 0.2s ease;
+            box-shadow: 0 8px 20px rgba(255, 71, 126, 0.3), inset 0 1px 2px rgba(255,255,255,0.8);
+            transition: all 0.25s ease;
         }
         .action-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 7px 20px rgba(255, 71, 126, 0.6);
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(255, 71, 126, 0.5);
         }
-        /* Popup Hộp quà */
+
+        /* Popup Hộp quà Liquid Glass */
         .modal {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
+            background: rgba(20, 10, 25, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             z-index: 100;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
         .modal-content {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            max-width: 400px;
-            width: 90%;
+            background: rgba(255, 255, 255, 0.42);
+            backdrop-filter: blur(26px) saturate(190%);
+            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2), inset 0 2px 4px rgba(255,255,255,0.9);
+            padding: 30px 24px;
+            border-radius: 28px;
+            max-width: 410px;
+            width: 100%;
             text-align: center;
-            animation: scale-up 0.3s ease;
+            animation: scale-up 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
         }
         @keyframes scale-up {
-            from { transform: scale(0.7); opacity: 0; }
+            from { transform: scale(0.75); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
         }
-        .close-btn {
-            position: absolute;
-            top: 10px; right: 15px;
-            font-size: 1.5rem;
+        .back-btn {
+            margin-top: 22px;
+            background: rgba(255, 255, 255, 0.65);
+            color: #ff3366;
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
             cursor: pointer;
-            color: #aaa;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
+        .back-btn:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Hiệu ứng 2 ảnh bung ra khi click */
+        .click-photo {
+            position: fixed;
+            width: 78px;
+            height: 78px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 10px 24px rgba(255, 71, 126, 0.4);
+            pointer-events: none;
+            z-index: 999;
+            transform: translate(-50%, -50%) scale(0.3);
+            animation: popDualPhoto 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes popDualPhoto {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--dx) * 0.4), calc(-50% - 35px)) scale(1.08) rotate(var(--rot));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx)), calc(-50% - 140px)) scale(0.85) rotate(calc(var(--rot) * 1.6));
+            }
+        }
+
         /* Hiệu ứng pháo hoa nền */
         canvas {
             position: fixed;
@@ -190,6 +306,9 @@
 </head>
 <body>
 
+    <div class="liquid-orb orb-1"></div>
+    <div class="liquid-orb orb-2"></div>
+    <div class="liquid-orb orb-3"></div>
     <canvas id="fireworks"></canvas>
 
     <div class="container">
@@ -203,7 +322,7 @@
 
         <!-- Khung 2 ảnh Ngày ấy & Bây giờ -->
         <div class="memories-section">
-            <div class="memories-title">✨ Hành Trưởng Thành ✨</div>
+            <div class="memories-title">✨ Hành Trình Trưởng Thành ✨</div>
             <div class="polaroid-grid">
                 <div class="polaroid">
                     <img src="image_ce5e83.png" alt="Ngày ấy">
@@ -227,29 +346,61 @@
             <button class="action-btn" onclick="toggleMusic()">🎵 Phát Nhạc</button>
             <button class="action-btn" onclick="openGift()">🎁 Mở Quà</button>
         </div>
+        <div class="tap-hint">✨ Chạm bất kỳ đâu trên màn hình để xem bất ngờ nhé! ✨</div>
     </div>
 
-    <!-- Popup Quà Bí Mật -->
-    <div class="modal" id="giftModal">
+    <!-- Popup Quà Bí Mật có nút Quay lại -->
+    <div class="modal" id="giftModal" onclick="handleModalBgClick(event)">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeGift()">&times;</span>
-            <h2 style="color: #ff477e; margin-bottom: 15px;">Món Quà Nhỏ 💝</h2>
-            <p style="line-height: 1.6; color: #555;">
+            <h2 style="color: #ff2a6d; margin-bottom: 12px; font-size: 1.6rem;">Món Quà Nhỏ 💝</h2>
+            <p style="line-height: 1.65; color: #222; font-weight: 600;">
                 Chúc Minh Thư tuổi mới tràn ngập niềm vui, học tập và công việc luôn thuận lợi, lúc nào cũng yêu đời như thế này nhé! Chúc mừng sinh nhật cô gái! 🌟🥳
             </p>
+            <button class="back-btn" onclick="closeGift()">← Quay lại</button>
         </div>
     </div>
 
     <script>
-        // Hộp quà
+        // Hộp quà & Nút quay lại
         function openGift() {
             document.getElementById('giftModal').style.display = 'flex';
         }
         function closeGift() {
             document.getElementById('giftModal').style.display = 'none';
         }
+        function handleModalBgClick(e) {
+            if (e.target.id === 'giftModal') {
+                closeGift();
+            }
+        }
 
-        // Nhạc nền Happy Birthday tự động bằng Web Audio API
+        // Hiệu ứng click hiện 2 ảnh bay lên
+        document.addEventListener('click', function(e) {
+            // Không kích hoạt khi bấm vào nút bấm
+            if (e.target.closest('button')) return;
+
+            const photos = [
+                { src: 'image_ce5e83.png', dx: '-58px', rot: '-16deg' },
+                { src: 'image_ce5b9a.png', dx: '58px', rot: '16deg' }
+            ];
+
+            photos.forEach(item => {
+                const img = document.createElement('img');
+                img.src = item.src;
+                img.className = 'click-photo';
+                img.style.left = e.clientX + 'px';
+                img.style.top = e.clientY + 'px';
+                img.style.setProperty('--dx', item.dx);
+                img.style.setProperty('--rot', item.rot);
+                document.body.appendChild(img);
+
+                setTimeout(() => {
+                    img.remove();
+                }, 1300);
+            });
+        });
+
+        // Nhạc nền Happy Birthday bằng Web Audio API
         let audioCtx = null;
         let isPlaying = false;
 
@@ -260,7 +411,6 @@
             const AudioContext = window.AudioContext || window.webkitAudioContext;
             audioCtx = new AudioContext();
 
-            // Notes frequencies for Happy Birthday
             const notes = [
                 { freq: 264, duration: 0.4 }, { freq: 264, duration: 0.2 }, { freq: 297, duration: 0.6 }, { freq: 264, duration: 0.6 }, { freq: 352, duration: 0.6 }, { freq: 330, duration: 1.2 },
                 { freq: 264, duration: 0.4 }, { freq: 264, duration: 0.2 }, { freq: 297, duration: 0.6 }, { freq: 264, duration: 0.6 }, { freq: 396, duration: 0.6 }, { freq: 352, duration: 1.2 },
@@ -294,7 +444,7 @@
             playHappyBirthday();
         }
 
-        // Hiệu ứng pháo hoa nền đơn giản
+        // Hiệu ứng pháo hoa nền
         const canvas = document.getElementById('fireworks');
         const ctx = canvas.getContext('2d');
         let width = canvas.width = window.innerWidth;
@@ -318,7 +468,7 @@
             }
             update() {
                 this.x += this.vx; this.y += this.vy;
-                this.vy += 0.05; // gravity
+                this.vy += 0.05;
                 this.alpha -= this.decay;
             }
             draw() {
@@ -336,7 +486,7 @@
         function createFirework() {
             const x = Math.random() * width;
             const y = Math.random() * (height / 2);
-            const colors = ['#ff477e', '#ffb703', '#8338ec', '#3a86ff', '#fb5607'];
+            const colors = ['#ffffff', '#ffb703', '#ff477e', '#72efdd', '#ffd166'];
             const color = colors[Math.floor(Math.random() * colors.length)];
             for (let i = 0; i < 30; i++) {
                 particles.push(new Particle(x, y, color));
